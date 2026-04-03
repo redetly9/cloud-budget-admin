@@ -1,0 +1,70 @@
+<template>
+    <lightning-card title="Opportunity Report" icon-name="standard:opportunity">
+        <div slot="actions">
+            <lightning-button
+                label="Export CSV"
+                icon-name="utility:download"
+                onclick={handleExportCSV}
+                class="slds-m-right_small">
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        name="budgetYear"
+                        label="Year"
+                        value={budgetYear}
+                        options={yearOptions}
+                        onchange={handleYearChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        name="stageName"
+                        label="Stage"
+                        value={stageName}
+                        options={stageOptions}
+                        onchange={handleStageChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input
+                        type="date"
+                        name="closeDate"
+                        label="Close Date"
+                        value={closeDate}
+                        onchange={handleCloseDateChange}>
+                    </lightning-input>
+                </div>
+            </div>
+
+            <lightning-datatable
+                key-field="Id"
+                data={opportunities}
+                columns={columns}
+                hide-checkbox-column
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+                onsort={handleSort}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+
+            <template lwc:if={hasOpportunities}>
+                <div class="summary-row slds-grid slds-p-around_small slds-m-top_x-small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <strong>Total Amount:</strong>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                        <strong>{formattedTotalAmount}</strong>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={showSpinner}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

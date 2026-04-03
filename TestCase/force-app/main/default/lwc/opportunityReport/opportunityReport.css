@@ -1,0 +1,10 @@
+:host {
+    display: block;
+}
+
+.summary-row {
+    background-color: #f3f3f3;
+    border: 1px solid #dddbda;
+    border-radius: 0 0 4px 4px;
+    font-size: 14px;
+}
